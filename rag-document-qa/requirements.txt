@@ -1,0 +1,29 @@
+# ── Core LangChain Stack ─────────────────────────────────────────────────────
+langchain==0.3.14
+langchain-community==0.3.14
+langchain-core==0.3.29
+langchain-openai==0.2.14
+langchain-google-genai==2.0.8
+langchain-huggingface==0.1.2
+
+# ── Vector Store ──────────────────────────────────────────────────────────────
+faiss-cpu==1.9.0
+
+# ── Embeddings ────────────────────────────────────────────────────────────────
+sentence-transformers==3.3.1
+
+# ── Document Loaders ─────────────────────────────────────────────────────────
+pypdf==5.1.0
+python-docx==1.1.2
+unstructured==0.16.11
+
+# ── LLM Providers ────────────────────────────────────────────────────────────
+openai==1.59.6
+google-generativeai==0.8.3
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+streamlit==1.41.1
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+tiktoken==0.8.0

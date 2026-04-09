@@ -1,0 +1,57 @@
+RAG (Retrieval-Augmented Generation) — Quick Reference
+=======================================================
+
+What is RAG?
+------------
+Retrieval-Augmented Generation (RAG) is an AI framework that enhances Large Language
+Model (LLM) responses by grounding them in external, up-to-date knowledge retrieved
+from a vector database. Instead of relying solely on the LLM's training data, RAG
+fetches relevant context at query time and passes it to the model alongside the user's
+question.
+
+Core Components
+---------------
+1. Document Loader   — Ingests PDFs, TXT files, DOCX documents, and web pages.
+2. Text Splitter     — Breaks large documents into overlapping chunks for embedding.
+3. Embedding Model   — Converts text chunks to dense vectors (e.g., all-MiniLM-L6-v2).
+4. Vector Store      — Stores and indexes embeddings for fast similarity search (FAISS).
+5. Retriever         — Finds the top-k most relevant chunks for a given query.
+6. LLM               — Generates a grounded answer using retrieved context.
+
+Why RAG?
+--------
+- Reduces hallucination by anchoring the LLM to verified documents.
+- Enables domain-specific QA without fine-tuning.
+- Keeps knowledge fresh — update the vector store, not the model.
+- Provides source citations for every answer.
+
+LangChain
+---------
+LangChain is an open-source Python framework that provides abstractions for building
+LLM-powered applications. Key components used in this project:
+
+  - ConversationalRetrievalChain  : Combines retrieval + LLM with chat memory.
+  - RecursiveCharacterTextSplitter: Splits text by paragraph, sentence, then character.
+  - FAISS                         : Facebook AI Similarity Search vector store.
+  - HuggingFaceEmbeddings         : Free, local text embedding model.
+  - ConversationBufferWindowMemory: Keeps the last N exchanges in context.
+
+FAISS
+-----
+FAISS (Facebook AI Similarity Search) is a library for efficient similarity search
+over dense vectors. In this project it stores document embeddings and retrieves the
+most semantically similar chunks for each user query using Maximal Marginal Relevance
+(MMR) to balance relevance and diversity.
+
+Maximal Marginal Relevance (MMR)
+---------------------------------
+MMR selects retrieved chunks that are both relevant to the query and diverse from each
+other, preventing the retriever from returning near-duplicate passages. It is controlled
+by a lambda parameter: 0 = maximum diversity, 1 = maximum relevance.
+
+Sentence Transformers
+---------------------
+The embedding model used in this project is all-MiniLM-L6-v2 from the
+sentence-transformers library. It produces 384-dimensional embeddings and runs
+entirely locally without any API key. Despite its small size (~80 MB), it achieves
+strong performance on semantic similarity benchmarks.
